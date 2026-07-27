@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestao de Gastos Empresariais</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="authView" class="auth-layout">
+        <div class="auth-copy">
+          <p class="eyebrow">Sistema empresarial</p>
+          <h1>Gestao de Gastos Empresariais</h1>
+          <p>Entre na conta da empresa para registrar receitas, despesas e acompanhar o saldo mensal salvo no banco de dados.</p>
+        </div>
+
+        <section class="auth-panel">
+          <div class="auth-tabs" role="tablist" aria-label="Acesso">
+            <button id="showLogin" class="tab-button is-active" type="button">Entrar</button>
+            <button id="showRegister" class="tab-button" type="button">Criar conta</button>
+          </div>
+
+          <form id="loginForm" class="auth-form">
+            <div class="panel-title">
+              <h2>Entrar</h2>
+              <p>Acesse os dados financeiros da sua empresa.</p>
+            </div>
+            <label>
+              Email
+              <input name="email" type="email" placeholder="voce@empresa.com" required />
+            </label>
+            <label>
+              Senha
+              <input name="password" type="password" minlength="6" required />
+            </label>
+            <button type="submit">Entrar</button>
+          </form>
+
+          <form id="registerForm" class="auth-form is-hidden">
+            <div class="panel-title">
+              <h2>Criar conta</h2>
+              <p>Cadastre a empresa e o primeiro usuario administrador.</p>
+            </div>
+            <label>
+              Empresa
+              <input name="company" type="text" placeholder="Nome da empresa" required />
+            </label>
+            <label>
+              Seu nome
+              <input name="name" type="text" placeholder="Nome do responsavel" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" placeholder="voce@empresa.com" required />
+            </label>
+            <label>
+              Senha
+              <input name="password" type="password" minlength="6" required />
+            </label>
+            <button type="submit">Criar conta</button>
+          </form>
+
+          <p id="authMessage" class="form-message" role="status"></p>
+        </section>
+      </section>
+
+      <section id="appView" class="workspace is-hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Controle financeiro</p>
+            <h1>Gestao de Gastos Empresariais</h1>
+            <p id="companyName" class="company-name"></p>
+          </div>
+          <div class="topbar-actions">
+            <button id="importBtn" type="button">Importar Planilha</button>
+            <button id="exportPdf" type="button">Relatorio PDF</button>
+            <button id="exportCsv" type="button">Exportar CSV</button>
+            <button id="clearData" class="ghost" type="button">Limpar dados</button>
+            <button id="logout" class="ghost" type="button">Sair</button>
+          </div>
+        </header>
+
+        <section class="summary-grid" aria-label="Resumo financeiro">
+          <article class="metric">
+            <span>Receitas</span>
+            <strong id="incomeTotal">R$ 0,00</strong>
+          </article>
+          <article class="metric danger">
+            <span>Despesas</span>
+            <strong id="expenseTotal">R$ 0,00</strong>
+          </article>
+          <article class="metric">
+            <span>Saldo</span>
+            <strong id="balanceTotal">R$ 0,00</strong>
+          </article>
+          <article class="metric">
+            <span>Maior categoria</span>
+            <strong id="topCategory">-</strong>
+          </article>
+          <article class="metric">
+            <span>Maior departamento</span>
+            <strong id="topDepartment">-</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <form id="entryForm" class="panel">
+            <div class="panel-title">
+              <h2>Novo lancamento</h2>
+              <p>Registre custos, compras, salarios, impostos e entradas.</p>
+            </div>
+
+            <label>
+              Descricao
+              <input id="description" name="description" type="text" placeholder="Ex: Internet da matriz" required />
+            </label>
+
+            <div class="form-row">
+              <label>
+                Valor
+                <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required />
+              </label>
+              <label>
+                Data
+                <input id="date" name="date" type="date" required />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Tipo
+                <select id="type" name="type" required>
+                  <option value="expense">Despesa</option>
+                  <option value="income">Receita</option>
+                </select>
+              </label>
+              <label>
+                Categoria
+                <select id="category" name="category" required>
+                  <option>Operacional</option>
+                  <option>Salarios</option>
+                  <option>Impostos</option>
+                  <option>Fornecedores</option>
+                  <option>Marketing</option>
+                  <option>Vendas</option>
+                  <option>Outros</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Departamento
+              <select id="department" name="department" required>
+                <option>Geral</option>
+                <option>Administrativo</option>
+                <option>Financeiro</option>
+                <option>Operacoes</option>
+                <option>Comercial</option>
+                <option>Marketing</option>
+                <option>Recursos Humanos</option>
+                <option>Tecnologia</option>
+              </select>
+            </label>
+
+            <button type="submit">Adicionar lancamento</button>
+          </form>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h2>Analise do mes</h2>
+              <p>Veja onde a empresa esta gastando mais.</p>
+            </div>
+            <div id="categoryChart" class="chart" aria-label="Gastos por categoria"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h2>Departamentos</h2>
+              <p>Compare os gastos por area da empresa.</p>
+            </div>
+            <div id="departmentChart" class="chart" aria-label="Gastos por departamento"></div>
+          </section>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-title table-header">
+            <div>
+              <h2>Lancamentos</h2>
+              <p>Filtre por mes, tipo ou categoria para conferir o caixa.</p>
+            </div>
+            <div class="filters">
+              <input id="monthFilter" type="month" aria-label="Filtrar por mes" />
+              <select id="typeFilter" aria-label="Filtrar por tipo">
+                <option value="all">Todos</option>
+                <option value="expense">Despesas</option>
+                <option value="income">Receitas</option>
+              </select>
+              <select id="departmentFilter" aria-label="Filtrar por departamento">
+                <option value="all">Todos departamentos</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Descricao</th>
+                  <th>Categoria</th>
+                  <th>Departamento</th>
+                  <th>Tipo</th>
+                  <th>Valor</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="entriesTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Modal de importação de planilha -->
+    <div id="importModal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+      <div class="modal-box">
+        <div class="modal-header">
+          <div>
+            <h2 id="importModalTitle">Importar Planilha</h2>
+            <p>Selecione um arquivo <strong>.xlsx</strong> ou <strong>.csv</strong> com os lançamentos.</p>
+          </div>
+          <button id="importCancelBtn" class="ghost modal-close" type="button" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <label class="file-label">
+            Arquivo (.xlsx ou .csv)
+            <input id="importFileInput" type="file" accept=".xlsx,.csv" />
+          </label>
+
+          <div id="importPreviewWrap" class="is-hidden">
+            <p class="preview-title">Prévia (primeiras 5 linhas)</p>
+            <div class="table-wrap">
+              <table id="importPreviewTable"></table>
+            </div>
+          </div>
+
+          <p id="importHint" class="import-hint">
+            A planilha precisa ter colunas de <strong>descrição</strong>, <strong>valor</strong> e <strong>data</strong>.
+            Colunas de tipo, categoria e departamento são opcionais.
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <p id="importResultMsg" class="import-result" role="status"></p>
+          <div class="modal-actions">
+            <button id="importCancelBtn2" class="ghost" type="button">Cancelar</button>
+            <button id="importConfirmBtn" type="button" disabled>Importar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
